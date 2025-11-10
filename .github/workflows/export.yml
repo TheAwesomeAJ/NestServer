@@ -1,0 +1,35 @@
+name: Monthly Export
+
+on:
+  schedule:
+    - cron: '0 0 1 * *' # run at 00:00 UTC on the first day of every month
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      # Step 1: Checkout code
+      - uses: actions/checkout@v3
+
+      # Step 2: Setup pnpm
+      - uses: pnpm/action-setup@v2
+        with:
+          version: 8
+
+      # Step 3: Install dependencies
+      - run: pnpm install
+
+      # Step 4: Write Google service account key JSON to file
+      - name: Setup Google Service Account
+        run: |
+          echo '${{ secrets.GOOGLE_SERVICE_ACCOUNT_KEY_JSON }}' > ./service-account.json
+        # Note: store the full JSON as a secret named GOOGLE_SERVICE_ACCOUNT_KEY_JSON
+
+      # Step 5: Run export script
+      - name: Run Export
+        run: node src/export.js
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}          # automatically provided
+          GOOGLE_SERVICE_ACCOUNT_KEY_PATH: ./service-account.json
+          GOOGLE_DRIVE_FOLDER_ID: ${{ secrets.GOOGLE_DRIVE_FOLDER_ID }}

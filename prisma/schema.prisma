@@ -1,0 +1,30 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql" // or "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Transaction {
+  id          String   @id
+  created     DateTime
+  amount      Int
+  currency    String
+  fee         Int
+  status      String
+  customerId  String
+  metadata    Json?
+}
+
+model ExportLog {
+  id          Int      @id @default(autoincrement())
+  periodStart DateTime
+  periodEnd   DateTime
+  status      String
+  githubFile  String
+  driveFile   String
+  checksum    String
+  createdAt   DateTime @default(now())
+}
