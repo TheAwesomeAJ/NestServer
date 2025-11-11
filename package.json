@@ -1,14 +1,21 @@
 {
-	"type":"module",
-	"dependencies": {
-		"@prisma/client": "^6.19.0",
-		"axios": "^1.13.2",
-		"dotenv": "^17.2.3",
-		"express": "^5.1.0",
-		"prisma": "^6.19.0",
-		"stripe": "^19.3.0"
-	},
-	"devDependencies": {
-		"nodemon": "^3.1.10"
-	}
+  "name": "vs-finance-transparency",
+  "version": "1.0.0",
+  "description": "Automated finance transparency system for Veridion Studios",
+  "main": "src/stripeWebhook.js",
+  "scripts": {
+    "start": "node src/stripeWebhook.js",
+    "migrate": "node scripts/migrate.js"
+  },
+  "dependencies": {
+    "body-parser": "^2.2.0",
+    "dotenv": "^16.4.0",
+    "express": "^4.18.2",
+    "googleapis": "^133.0.0",
+    "node-cron": "^3.0.3",
+    "octokit": "^2.0.0",
+    "pg": "^8.11.3",
+    "sequelize": "^6.35.1",
+    "stripe": "^12.0.0"
+  }
 }
