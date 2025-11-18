@@ -1,4 +1,3 @@
-// Handles Stripe webhook events and inserts into DB1
 const express = require('express');
 const bodyParser = require('body-parser');
 const Stripe = require('stripe');
@@ -18,7 +17,6 @@ app.post('/webhook', bodyParser.raw({ type: 'application/json' }), async (req, r
     return res.status(400).send(`Webhook Error: ${err.message}`);
   }
 
-  // Only handle relevant events
   const relevantEvents = [
     'payment_intent.succeeded',
     'charge.refunded',
@@ -41,9 +39,7 @@ app.post('/webhook', bodyParser.raw({ type: 'application/json' }), async (req, r
   res.status(200).send('OK');
 });
 
-// Other routes can use bodyParser.json() if needed
-
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 45353;
 app.listen(PORT, () => {
   console.log(`Stripe webhook server running on port ${PORT}`);
 });
